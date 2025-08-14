@@ -1,0 +1,51 @@
+# terraform.tfvars.example
+# Copy this file to terraform.tfvars and update the values
+
+# Basic Configuration
+environment = "dev"
+primary_region = "us-east-1"
+secondary_region = "us-west-2"
+
+# Domain Configuration (optional)
+domain_name = ""  # Set to your domain like "example.com"
+
+# Security Configuration
+custom_header_name = "X-Custom-Auth-Header"
+blocked_countries = []  # Add country codes to block, e.g., ["CN", "RU"]
+
+# Cognito OAuth Configuration (optional)
+google_client_id = ""
+google_client_secret = ""
+facebook_app_id = ""
+facebook_app_secret = ""
+
+# Application Configuration
+max_file_size_mb = 50
+lambda_timeout = 30
+sqs_visibility_timeout = 180
+
+# Performance and Scaling
+cloudfront_price_class = "PriceClass_100"
+s3_lifecycle_transition_days = 30
+
+# Monitoring and Alerting
+enable_xray_tracing = true
+enable_detailed_monitoring = true
+alert_email = ""  # Set to your email for alerts
+
+# Cost Management
+enable_cost_monitoring = true
+monthly_budget_limit = 100
+
+# CORS Configuration
+allowed_origins = [
+  "http://localhost:3000",
+  "https://localhost:3000"
+  # Add your frontend URLs
+]
+
+# Route53 Health Check
+route53_health_check_path = "/health"
+
+# VPC Endpoints (for enhanced security)
+enable_vpc_endpoints = false
